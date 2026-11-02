@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/application}">
+<body>
+<div layout:fragment="content">
+<p id="notice" th:text="${notice}"></p>
+
+<p>
+  <strong>Invoice:</strong>
+  <span th:text="${lineItem.invoice.id}"></span>
+</p>
+
+<p>
+  <strong>Product:</strong>
+  <span th:text="${lineItem.product?.name}"></span>
+</p>
+
+<p>
+  <strong>Service:</strong>
+  <span th:text="${lineItem.service?.name}"></span>
+</p>
+
+<p>
+  <strong>Price override cents:</strong>
+  <span th:text="${lineItem.priceOverrideCents}"></span>
+</p>
+
+<p>
+  <strong>Quantity:</strong>
+  <span th:text="${lineItem.quantity}"></span>
+</p>
+
+<p>
+  <strong>Description:</strong>
+  <span th:text="${lineItem.description}"></span>
+</p>
+
+<a th:href="@{/line_items/{id}/edit(id=${lineItem.id})}">Edit</a> |
+<a th:href="@{/line_items}">Back</a>
+</div>
+</body>
+</html>

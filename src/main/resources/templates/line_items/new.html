@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/application}">
+<body>
+<div layout:fragment="content">
+<h1>New Line Item</h1>
+
+<div th:replace="~{line_items/form :: form}"></div>
+
+<a th:href="@{/line_items}">Back</a>
+</div>
+</body>
+</html>

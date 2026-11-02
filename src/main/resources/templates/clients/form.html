@@ -1,0 +1,25 @@
+<form xmlns:th="http://www.thymeleaf.org" th:fragment="form" th:object="${client}"
+      th:action="${client.id == null} ? @{/clients} : @{/clients/{id}(id=${client.id})}"
+      th:method="${client.id == null} ? 'post' : 'patch'">
+  <div id="error_explanation" th:if="${#fields.hasAnyErrors()}">
+    <h2 th:text="|${#fields.allErrors().size()} ${#fields.allErrors().size() == 1 ? 'error' : 'errors'} prohibited this client from being saved:|"></h2>
+
+    <ul>
+      <li th:each="message : ${#fields.allErrors()}" th:text="${message}"></li>
+    </ul>
+  </div>
+
+  <div class="field">
+    <label for="client_name">Name</label>
+    <input type="text" th:field="*{name}" id="client_name">
+  </div>
+
+  <div class="field">
+    <label for="client_email">Email</label>
+    <input type="text" th:field="*{email}" id="client_email">
+  </div>
+
+  <div class="actions">
+    <input type="submit" th:value="${client.id == null} ? 'Create Client' : 'Update Client'">
+  </div>
+</form>

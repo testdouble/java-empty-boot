@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/application}">
+<body>
+<div layout:fragment="content">
+<p id="notice" th:text="${notice}"></p>
+
+<p>
+  <strong>Name:</strong>
+  <span th:text="${product.name}"></span>
+</p>
+
+<p>
+  <strong>Price cents:</strong>
+  <span th:text="${product.priceCents}"></span>
+</p>
+
+<a th:href="@{/products/{id}/edit(id=${product.id})}">Edit</a> |
+<a th:href="@{/products}">Back</a>
+</div>
+</body>
+</html>

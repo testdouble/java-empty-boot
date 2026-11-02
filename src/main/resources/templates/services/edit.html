@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/application}">
+<body>
+<div layout:fragment="content">
+<h1>Editing Service</h1>
+
+<div th:replace="~{services/form :: form}"></div>
+
+<a th:href="@{/services/{id}(id=${service.id})}">Show</a> |
+<a th:href="@{/services}">Back</a>
+</div>
+</body>
+</html>
